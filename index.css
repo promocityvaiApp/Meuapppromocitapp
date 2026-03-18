@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 230 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 12%;
+    --primary: 207 79% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 207 100% 96%;
+    --secondary-foreground: 207 79% 51%;
+    --muted: 207 50% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 207 100% 96%;
+    --accent-foreground: 207 79% 51%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 207 79% 51%;
+    --radius: 1rem;
+    
+    /* Custom brand colors */
+    --brand-blue: #1E88E5;
+    --brand-blue-dark: #1565C0;
+    --brand-blue-light: #42A5F5;
+    --brand-accent: #0D47A1;
+    --whatsapp-green: #25D366;
+    --success: #22C55E;
+    --warning: #F97316;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  /* Primary CTA Button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold text-white rounded-2xl transition-all duration-300;
+    background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+    box-shadow: 0 8px 24px rgba(30, 136, 229, 0.35);
+  }
+  
+  .btn-primary:hover {
+    transform: scale(1.02) translateY(-2px);
+    box-shadow: 0 12px 32px rgba(30, 136, 229, 0.45);
+  }
+  
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+  
+  /* Secondary Button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold rounded-xl transition-all duration-300 border-2;
+    border-color: var(--brand-blue);
+    color: var(--brand-blue);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--secondary);
+  }
+  
+  /* Benefit Card */
+  .benefit-card {
+    @apply bg-white rounded-2xl p-6 md:p-8 transition-all duration-300;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  }
+  
+  .benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Testimonial Card */
+  .testimonial-card {
+    @apply bg-white rounded-2xl p-6 transition-all duration-300;
+    border-left: 4px solid var(--brand-blue);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  }
+  
+  .testimonial-card:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+  
+  /* Step Card */
+  .step-card {
+    @apply relative flex flex-col items-center text-center p-6;
+  }
+  
+  /* Icon Container */
+  .icon-container {
+    @apply flex items-center justify-center w-16 h-16 rounded-2xl mb-4;
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+  }
+  
+  /* Section Container */
+  .section-container {
+    @apply w-full px-4 sm:px-6 lg:px-8 xl:px-12;
+  }
+  
+  .section-inner {
+    @apply max-w-6xl mx-auto;
+  }
+}
+
+@layer utilities {
+  /* Gradient Backgrounds */
+  .bg-gradient-hero {
+    background: linear-gradient(135deg, #E3F2FD 0%, #FFFFFF 50%, #F5F9FF 100%);
+  }
+  
+  .bg-gradient-blue {
+    background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+  }
+  
+  /* Text Gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Pulse Animation for Urgency */
+  @keyframes pulse-soft {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.03);
+    }
+  }
+  
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+  
+  /* Float Animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Fade In Up Animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  
+  /* Stagger delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  
+  /* WhatsApp Button Shadow */
+  .shadow-whatsapp {
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  }
+  
+  /* Glass Effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
